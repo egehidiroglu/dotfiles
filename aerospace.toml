@@ -97,6 +97,12 @@ alt-shift-k   = ['join-with up',    'mode main']
 alt-shift-l   = ['join-with right', 'mode main']
 
 # ── Window rules ──────────────────────────────────────────────────────────
+# DECK's Chrome app window (~/Code/deck) lives on workspace 1, full screen.
+# It must come before the catch-all below: the first matching callback wins.
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome.app.hjihbgcmaimkdklpblkijlhibljphpha'  # AeroSpace 0.20 has no if = 'test ...'
+run = ['move-node-to-workspace 1', 'fullscreen on --no-outer-gaps']
+
 # Default: every new window floats (drag-resize works like normal macOS).
 # Use `alt-shift-space` to toggle a window into tiling when you want it tiled.
 # This rule has no `if` clause, so it matches every window.
