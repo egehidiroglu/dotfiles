@@ -10,6 +10,8 @@ elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+# Homebrew's rustup is keg-only: its cargo/rustc proxies live here, not in ~/.cargo/bin.
+[[ -d /opt/homebrew/opt/rustup/bin ]] && export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 
 # ── History (big, deduped, shared between tabs) ───────────────────────────
 HISTFILE="$HOME/.zsh_history"
